@@ -15,7 +15,7 @@ What I actually run, straight from `config.js`:
 | Site | Rule |
 |------|------|
 | A couple of sites I shouldn't open | Blocked completely |
-| X / Twitter | 20 posts a day |
+| X / Twitter | 20 minutes a day |
 | LinkedIn | 5 minutes a day |
 | YouTube, Instagram, Reddit, Facebook | Free (for now) |
 
@@ -58,7 +58,7 @@ var CONFIG = {
 
   // Per-site feed rules
   feeds: {
-    x:         { mode: "limit", limit: 20 },
+    x:         { mode: "time", minutes: 20 },
     linkedin:  { mode: "time", minutes: 5 },
     youtube:   { mode: "off" },
     instagram: { mode: "off" },
