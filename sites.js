@@ -10,12 +10,13 @@ var SITES = [
     hosts: ["x.com", "twitter.com"],
     isFeed: (p) => p === "/home" || p === "/",
     feed: [
-      '[id^="urt:home"]', // UI nueva (div#urt:home:for-you / following)
+      "main section:has(article)", // 2026-12-26: X sacó ids y aria-labels, se ubica por estructura
+      '[id^="urt:home"]', // UI anterior (div#urt:home:for-you / following)
       '[aria-label="Timeline: Your Home Timeline"]',
       '[data-testid="primaryColumn"] div[aria-label="Timeline"]',
       '[role="region"][aria-label*="Timeline"]',
     ],
-    item: 'article[data-testid="tweet"], [id^="urt:home"] article',
+    item: 'article[data-testid="tweet"], [id^="urt:home"] article, main section li > [role="article"]',
     key: (el) =>
       el.closest('[data-href*="/status/"]')?.getAttribute("data-href") ||
       el.querySelector('a[href*="/status/"]')?.getAttribute("href"),
